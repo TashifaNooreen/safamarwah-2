@@ -50,12 +50,17 @@ export type UserProfile = {
 };
 
 export type Blog = {
-    id: string;
-    title: string;
-    content: string;
-    author: string;
-    createdAt: string | null;
-  };
+  id: string;
+  title: string;
+  content: string;
+  author: string;
+  createdAt: string | null;
+  summary?: string;
+  keywords?: string[];
+  coverImage?: string;
+  tags?: string[];
+  featured?: boolean;
+};
 
 export type AISearchPreference = {
   duration_days?: number;

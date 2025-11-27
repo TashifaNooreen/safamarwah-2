@@ -48,6 +48,9 @@ export function Header() {
                         <Link href="/packages">
                             <Button variant="ghost">Packages</Button>
                         </Link>
+                        <Link href="/blogs">
+                            <Button variant="ghost">Blog</Button>
+                        </Link>
                         <div className="flex items-center space-x-2">
                             <Switch id="compare-mode" checked={isCompareMode} onCheckedChange={toggleCompareMode} />
                             <label htmlFor="compare-mode">Compare</label>

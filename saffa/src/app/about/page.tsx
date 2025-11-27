@@ -2,29 +2,9 @@
 
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
-import { useState, useEffect } from 'react';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import type { Blog } from '@/lib/types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
 export default function AboutPage() {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      const querySnapshot = await getDocs(collection(db, 'blogs'));
-      const blogsData = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate().toLocaleDateString() ?? null
-      })) as Blog[];
-      setBlogs(blogsData);
-    };
-
-    fetchBlogs();
-  }, []);
-
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -50,23 +30,19 @@ export default function AboutPage() {
             <li><a href="https://en.wikipedia.org/wiki/Hajj" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Learn more about Hajj</a></li>
         </ul>
 
-        <h2 className="text-3xl font-bold mb-4">Blogs</h2>
-        <div className="space-y-4">
-          {blogs.length > 0 ? (
-            blogs.map(blog => (
-              <Card key={blog.id}>
-                <CardHeader>
-                  <CardTitle>{blog.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">By {blog.author} on {blog.createdAt}</p>
-                  <p className="mt-4 whitespace-pre-wrap">{blog.content}</p>
-                </CardContent>
-              </Card>
-            ))
-          ) : (
-            <p className="text-lg text-muted-foreground">No blog posts yet. Stay tuned!</p>
-          )}
+        <div className="mt-12 rounded-2xl border bg-muted/30 p-8">
+          <div className="lg:flex lg:items-center lg:justify-between">
+            <div>
+              <h2 className="text-3xl font-bold mb-3">From the SafaMarwah Journal</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl">
+                Explore in-depth Umrah planning guides, spiritual preparation tips, and real traveler stories curated by our team.
+                Visit the blog to stay informed before you embark on your journey.
+              </p>
+            </div>
+            <Button asChild size="lg" className="mt-6 lg:mt-0">
+              <a href="/blogs">Visit the Blog</a>
+            </Button>
+          </div>
         </div>
 
       </main>

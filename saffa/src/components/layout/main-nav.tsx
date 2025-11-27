@@ -11,6 +11,7 @@ export function MainNav() {
       <nav className="flex items-center space-x-6 text-sm font-medium">
         <Link href="/about">About</Link>
         <Link href="/packages">Packages</Link>
+        <Link href="/blogs">Blog</Link>
       </nav>
     </div>
   );

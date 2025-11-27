@@ -30,6 +30,7 @@ export function MobileNav() {
             <nav className="flex flex-col space-y-4 px-4">
               <Link href="/about" className="py-2 text-lg" onClick={() => setIsOpen(false)}>About</Link>
               <Link href="/packages" className="py-2 text-lg" onClick={() => setIsOpen(false)}>Packages</Link>
+              <Link href="/blogs" className="py-2 text-lg" onClick={() => setIsOpen(false)}>Blog</Link>
               <Link href="/contact" className="py-2 text-lg" onClick={() => setIsOpen(false)}>Contact</Link>
             </nav>
           </div>
