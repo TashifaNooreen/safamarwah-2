@@ -140,9 +140,9 @@ export default function ChatPage() {
               <Send className="h-4 w-4" />
             </Button>
           </div>
-           <p className="mt-2 text-center text-xs text-muted-foreground">
+           {/* <p className="mt-2 text-center text-xs text-muted-foreground">
               Powered by <a href="https://lyzr.ai" target="_blank" rel="noopener noreferrer" className="font-medium underline">Lyzr.ai</a> <Sparkles className="inline-block h-3 w-3" />
-            </p>
+            </p> */}
         </div>
       </div>
     </div>
